@@ -1,0 +1,103 @@
+0000: 20101000  addi         $s0, $zero, 4096
+0004: 00008820  add          $s1, $zero, $zero
+0008: 00009020  add          $s2, $zero, $zero
+000c: 9008fffc  lbu          $t0, -4($zero)
+0010: a008fff0  sb           $t0, -16($zero)
+0014: 9009fff4  lbu          $t1, -12($zero)
+0018: 312a0001  andi         $t2, $t1, 1
+001c: 15400003  bne          $t2, $zero, 0x002c
+0020: 312a0010  andi         $t2, $t1, 16
+0024: 1540000b  bne          $t2, $zero, 0x0054
+0028: 08000003  j            0x000c
+002c: 0c00004d  jal          0x0134
+0030: 00115800  sll          $t3, $s1, 0
+0034: 020b5820  add          $t3, $s0, $t3
+0038: a1680000  sb           $t0, 0($t3)
+003c: 22310001  addi         $s1, $s1, 1
+0040: 9009fff4  lbu          $t1, -12($zero)
+0044: 312a0001  andi         $t2, $t1, 1
+0048: 1540fffd  bne          $t2, $zero, 0x0040
+004c: 0c00004d  jal          0x0134
+0050: 08000003  j            0x000c
+0054: 20080001  addi         $t0, $zero, 1
+0058: 0111482a  slt          $t1, $t0, $s1
+005c: 11200015  beq          $t1, $zero, 0x00b4
+0060: 00085000  sll          $t2, $t0, 0
+0064: 020a5020  add          $t2, $s0, $t2
+0068: 914b0000  lbu          $t3, 0($t2)
+006c: 210cffff  addi         $t4, $t0, -1
+0070: 298d0000  slti         $t5, $t4, 0
+0074: 15a00009  bne          $t5, $zero, 0x009c
+0078: 000c7000  sll          $t6, $t4, 0
+007c: 020e7020  add          $t6, $s0, $t6
+0080: 91cf0000  lbu          $t7, 0($t6)
+0084: 016f682a  slt          $t5, $t3, $t7
+0088: 1aa00004  blez         $s5, $zero, 0x009c
+008c: 21ce0001  addi         $t6, $t6, 1
+0090: a1cf0000  sb           $t7, 0($t6)
+0094: 218cffff  addi         $t4, $t4, -1
+0098: 0800001c  j            0x0070
+009c: 218c0001  addi         $t4, $t4, 1
+00a0: 000c7000  sll          $t6, $t4, 0
+00a4: 020e7020  add          $t6, $s0, $t6
+00a8: a16b0000  sb           $t3, 0($t3)
+00ac: 21080001  addi         $t0, $t0, 1
+00b0: 08000016  j            0x0058
+00b4: 00009020  add          $s2, $zero, $zero
+00b8: 00124000  sll          $t0, $s2, 0
+00bc: 02084020  add          $t0, $s0, $t0
+00c0: 91040000  lbu          $a0, 0($t0)
+00c4: 0c000055  jal          0x0154
+00c8: a002fff8  sb           $v0, -8($zero)
+00cc: 20090001  addi         $t1, $zero, 1
+00d0: a009fff9  sb           $t1, -7($zero)
+00d4: 900afff4  lbu          $t2, -12($zero)
+00d8: 314b0002  andi         $t3, $t2, 2
+00dc: 15600003  bne          $t3, $zero, 0x00ec
+00e0: 314b0004  andi         $t3, $t2, 4
+00e4: 1560000b  bne          $t3, $zero, 0x0114
+00e8: 0800002e  j            0x00b8
+00ec: 0c00004d  jal          0x0134
+00f0: 222bffff  addi         $t3, $s1, -1
+00f4: 024b582a  slt          $t3, $s2, $t3
+00f8: 1560ffef  bne          $t3, $zero, 0x00b8
+00fc: 26520001  addiu        $s2, $s2, 1
+0100: 900afff4  lbu          $t2, -12($zero)
+0104: 314b0002  andi         $t3, $t2, 2
+0108: 1560fffd  bne          $t3, $zero, 0x0100
+010c: 0c00004d  jal          0x0134
+0110: 0800002e  j            0x00b8
+0114: 0c00004d  jal          0x0134
+0118: 1240ffe7  beq          $s2, $zero, 0x00b8
+011c: 2652ffff  addiu        $s2, $s2, -1
+0120: 900afff4  lbu          $t2, -12($zero)
+0124: 314b0004  andi         $t3, $t2, 4
+0128: 1560fffd  bne          $t3, $zero, 0x0120
+012c: 0c00004d  jal          0x0134
+0130: 0800002e  j            0x00b8
+0134: 23bdfffc  addi         $sp, $sp, -4
+0138: af880000  sw           $t0, 0($gp)
+013c: 2008c350  addi         $t0, $zero, -15536
+0140: 2108ffff  addi         $t0, $t0, -1
+0144: 1100fffe  beq          $t0, $zero, 0x0140
+0148: 8f880000  lw           $t0, 0($gp)
+014c: 23bd0004  addi         $sp, $sp, 4
+0150: 03e00008  jr           $ra
+0154: 23bdfff8  addi         $sp, $sp, -8
+0158: af880000  sw           $t0, 0($gp)
+015c: af890004  sw           $t1, 4($gp)
+0160: 28880000  slti         $t0, $a0, 0
+0164: 11000002  beq          $t0, $zero, 0x0170
+0168: 00042022  sub          $a0, $zero, $a0
+016c: 20080188  addi         $t0, $zero, 392
+0170: 01044020  add          $t0, $t0, $a0
+0174: 91020000  lbu          $v0, 0($t0)
+0178: 8f890004  lw           $t1, 4($gp)
+017c: 8f880000  lw           $t0, 0($gp)
+0180: 23bd0008  addi         $sp, $sp, 8
+0184: 03e00008  jr           $ra
+0188: 3f065b4f  data/unknown
+018c: 666d7d07  data/unknown
+0190: 7f6f0000  data/unknown
+
+Code instruction counts: Counter({'addi': 17, 'lbu': 10, 'add': 9, 'bne': 9, 'andi': 7, 'j': 7, 'jal': 7, 'sb': 6, 'sll': 5, 'beq': 4, 'slt': 3, 'sw': 3, 'lw': 3, 'slti': 2, 'addiu': 2, 'jr': 2, 'blez': 1, 'sub': 1})

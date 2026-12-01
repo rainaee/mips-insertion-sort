@@ -1,0 +1,21 @@
+#-----------------------------------------------------------
+# xsim v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Tue Dec  1 10:48:56 2026
+# Process ID: 40792
+# Current directory: Y:/Code/work/processor_review/fixed/sim
+# Command line: xsim.exe -log units_test.log -mode tcl -source {xsim.dir/units_sim/xsim_script.tcl}
+# Log file: Y:/Code/work/processor_review/fixed/sim/units_test.log
+# Journal file: Y:/Code/work/processor_review/fixed/sim\xsim.jou
+# Running On: rainy, OS: Windows, CPU Frequency: 3294 MHz, CPU Physical cores: 12, Host memory: 14877 MB
+#-----------------------------------------------------------
+source xsim.dir/units_sim/xsim_script.tcl
+# xsim {units_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS units: signed SLT overflow, immediate decode, default 20ms debounce, independent release
+$finish called at time : 40000500 ns : File "Y:/Code/work/processor_review/fixed/sim/units_tb.v" Line 25
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec  1 10:49:00 2026...

@@ -1,0 +1,21 @@
+#-----------------------------------------------------------
+# xsim v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Tue Dec  1 10:48:47 2026
+# Process ID: 21072
+# Current directory: Y:/Code/work/processor_review/fixed/sim
+# Command line: xsim.exe -log fixed_test.log -mode tcl -source {xsim.dir/fixed_sim/xsim_script.tcl}
+# Log file: Y:/Code/work/processor_review/fixed/sim/fixed_test.log
+# Journal file: Y:/Code/work/processor_review/fixed/sim\xsim.jou
+# Running On: rainy, OS: Windows, CPU Frequency: 3294 MHz, CPU Physical cores: 12, Host memory: 14877 MB
+#-----------------------------------------------------------
+source xsim.dir/fixed_sim/xsim_script.tcl
+# xsim {fixed_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PASS end-to-end: signed extrema, duplicates, reverse, singleton, empty, capacity, debounce, held keys, LED, browsing, decimal scan; checks=16
+$finish called at time : 5114236 ns : File "Y:/Code/work/processor_review/fixed/sim/fixed_tb.v" Line 65
+exit
+INFO: [Common 17-206] Exiting xsim at Tue Dec  1 10:48:50 2026...

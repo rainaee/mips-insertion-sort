@@ -1,0 +1,40 @@
+name: HDL simulation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install simulator
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Regenerate and verify machine code
+        run: |
+          python3 assemble.py
+          git diff --exit-code -- memfile.dat sort.lst
+      - name: Run end-to-end checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          iverilog -g2012 -s fixed_tb -o sim/fixed.vvp rtl/*.v sim/fixed_tb.v
+          cd sim
+          vvp fixed.vvp | tee fixed_ci.log
+          grep -q '^PASS ' fixed_ci.log
+      - name: Run unit checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          iverilog -g2012 -s units_tb -o sim/units.vvp rtl/*.v sim/units_tb.v
+          cd sim
+          vvp units.vvp | tee units_ci.log
+          grep -q '^PASS ' units_ci.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulation-logs
+          path: sim/*_ci.log

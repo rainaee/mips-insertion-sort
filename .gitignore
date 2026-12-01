@@ -1,0 +1,17 @@
+.Xil/
+xsim.dir/
+*.jou
+*.log
+*.pb
+*.wdb
+*.vvp
+*.dcp
+*.str
+__pycache__/
+*.pyc
+synthesis_console.log
+synthesis_utilization.txt
+synthesis_timing.txt
+!evidence/**/*.log
+!evidence/**/synthesis_utilization.txt
+!evidence/**/synthesis_timing.txt

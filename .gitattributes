@@ -1,0 +1,4 @@
+* text=auto eol=lf
+baseline/rtl/* -text
+baseline/memfile.dat -text
+evidence/** -text

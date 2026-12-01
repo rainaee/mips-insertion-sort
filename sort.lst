@@ -1,0 +1,66 @@
+0000: 20101000  addi s0, zero, 4096
+0004: 20110000  addi s1, zero, 0
+0008: 20120000  addi s2, zero, 0
+000c: 20130000  addi s3, zero, 0
+0010: 9008fffc  lbu t0, -4(zero)
+0014: a008fff0  sb t0, -16(zero)
+0018: 9009fff4  lbu t1, -12(zero)
+001c: 312a0001  andi t2, t1, 1
+0020: 326b0001  andi t3, s3, 1
+0024: 11400006  beq t2, zero, check_start
+0028: 15600005  bne t3, zero, check_start
+002c: 2a2c0100  slti t4, s1, 256
+0030: 11800003  beq t4, zero, check_start
+0034: 02116020  add t4, s0, s1
+0038: a1880000  sb t0, 0(t4)
+003c: 22310001  addi s1, s1, 1
+0040: 312a0010  andi t2, t1, 16
+0044: 326b0010  andi t3, s3, 16
+0048: 01209820  add s3, t1, zero
+004c: 1140fff0  beq t2, zero, input_loop
+0050: 1560ffef  bne t3, zero, input_loop
+0054: 1220ffee  beq s1, zero, input_loop
+0058: 20080001  addi t0, zero, 1
+005c: 0111482a  slt t1, t0, s1
+0060: 11200011  beq t1, zero, sorted
+0064: 02085020  add t2, s0, t0
+0068: 814b0000  lb t3, 0(t2)
+006c: 210cffff  addi t4, t0, -1
+0070: 298d0000  slti t5, t4, 0
+0074: 15a00007  bne t5, zero, insert
+0078: 020c7020  add t6, s0, t4
+007c: 81cf0000  lb t7, 0(t6)
+0080: 016f682a  slt t5, t3, t7
+0084: 11a00003  beq t5, zero, insert
+0088: a1cf0001  sb t7, 1(t6)
+008c: 218cffff  addi t4, t4, -1
+0090: 0800001c  j inner
+0094: 218c0001  addi t4, t4, 1
+0098: 020c7020  add t6, s0, t4
+009c: a1cb0000  sb t3, 0(t6)
+00a0: 21080001  addi t0, t0, 1
+00a4: 08000017  j outer
+00a8: 20120000  addi s2, zero, 0
+00ac: 02124020  add t0, s0, s2
+00b0: 81090000  lb t1, 0(t0)
+00b4: a009fffa  sb t1, -6(zero)
+00b8: 20090001  addi t1, zero, 1
+00bc: a009fffb  sb t1, -5(zero)
+00c0: 9009fff4  lbu t1, -12(zero)
+00c4: 312a0010  andi t2, t1, 16
+00c8: 326b0010  andi t3, s3, 16
+00cc: 11400006  beq t2, zero, check_left
+00d0: 15600005  bne t3, zero, check_left
+00d4: 222cffff  addi t4, s1, -1
+00d8: 024c682a  slt t5, s2, t4
+00dc: 11a00008  beq t5, zero, remember
+00e0: 22520001  addi s2, s2, 1
+00e4: 08000040  j remember
+00e8: 312a0008  andi t2, t1, 8
+00ec: 326b0008  andi t3, s3, 8
+00f0: 11400003  beq t2, zero, remember
+00f4: 15600002  bne t3, zero, remember
+00f8: 12400001  beq s2, zero, remember
+00fc: 2252ffff  addi s2, s2, -1
+0100: 01209820  add s3, t1, zero
+0104: 0800002b  j show
